@@ -69,7 +69,7 @@ public class Fighter
      * in this case it then prints out the line "jonah the bear slayer was attacked! now has 70 health"
      */
     public void takeDamage(int amount){
-        int damage = healthPoints - amount;
-        System.out.println(name+ " "+ "was attacked! Now has " +damage+ " "+ "health ");
+        healthPoints = healthPoints - amount;
+        System.out.println(name+ " "+ "was attacked! Now has " +healthPoints+ " "+ "health ");
     }
 }
