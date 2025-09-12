@@ -21,6 +21,12 @@ public class Battle
         attacker = initAttacker;
         defender = initDefender;
     }
+    public Fighter getAttacker(){
+        return attacker;
+    }
+    public Fighter getDefender(){
+        return defender;
+    }
     /**
      * creates the take turn method which calls two methods from the Fighter class.
      * the amount of damage dealt is called as well as then translating that number into the total damage taken
