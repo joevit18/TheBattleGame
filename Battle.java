@@ -13,6 +13,7 @@ public class Battle
      */
     private Fighter attacker;
     private Fighter defender;
+    private int numRounds;
     /**
      * parameterized constructor that initializes the variables of attacker and defender.
      * they are set to initAttacker and initDefender which are the parameters that give the variables their inital value.
@@ -20,12 +21,16 @@ public class Battle
     public Battle(Fighter initAttacker, Fighter initDefender){
         attacker = initAttacker;
         defender = initDefender;
+        numRounds = 0;
     }
     public Fighter getAttacker(){
         return attacker;
     }
     public Fighter getDefender(){
         return defender;
+    }
+    public int getNumRounds(){
+        return numRounds;
     }
     /**
      * creates the take turn method which calls two methods from the Fighter class.
@@ -35,5 +40,15 @@ public class Battle
     public void takeTurn(){
         int amount = attacker.dealDamage();
         defender.takeDamage(amount);
+        numRounds = numRounds + 1; 
         }
+    public void swapFighters(){
+        Fighter up = attacker;
+        attacker = defender;
+        defender = up;
+    }
+    public void printRoundUpdate(){
+        System.out.println("round" + " " + numRounds);
+        System.out.println(attacker.getName() + ":" + " " + attacker.getHealthPoints() + " " + defender.getName() + ":" + " " + defender.getHealthPoints());
+    }
 }

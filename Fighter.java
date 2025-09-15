@@ -1,4 +1,4 @@
-import java.util.Scanner;
+import java.util.Random;
 /**
  * The Fighter class is used to give the interactions of the fighters. 
  * its where attack is calculated and damage is found and given to each fighter
@@ -11,9 +11,10 @@ public class Fighter
     /**
      * initializes the variables of name, healthPoints, and attackDamage.
      */
-    String name;
-    int healthPoints;
-    int attackDamage;
+    private String name;
+    private int healthPoints;
+    private int attackDamage;
+    private Random rng;
     /** 
      * constructor to create a fighter using the three instance variables
      */
@@ -21,6 +22,7 @@ public class Fighter
         name = "Jonah the bear slayer";
         healthPoints = 100;
         attackDamage = 30;
+        rng = new Random();
     }
     /**
      * parameterized constructor that initializes each variable to an initial value.
@@ -30,6 +32,7 @@ public class Fighter
         name = initName;
         healthPoints = initHealthPoint;
         attackDamage = initAttackDamage;
+        rng = new Random();
         }
     /**
      * getter to get the value of the name variable and return it.
@@ -58,8 +61,9 @@ public class Fighter
      * it would print: "jonah the bear slayer deals 30 damage".
      */
     public int dealDamage(){
-        System.out.println(name+ " " +"deals " +attackDamage+ " "+ "damage. ");
-        return attackDamage;
+        int Damage = rng.nextInt(attackDamage)+1;
+        System.out.println(name+ " " +"deals " +Damage+ " "+ "damage. ");
+        return Damage;
     }
     /**
      * method that shows the damage received by the defender.

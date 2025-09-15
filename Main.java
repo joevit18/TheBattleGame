@@ -18,6 +18,17 @@ public class Main
         Fighter f1 = new Fighter();
         Fighter f2 = new Fighter("Joe the great", 100, 30);
         Battle b = new Battle(f1, f2);
+        b.printRoundUpdate();
         b.takeTurn();
+        b.swapFighters();
+        b.printRoundUpdate();
+        b.takeTurn();
+        b.swapFighters();
+        b.printRoundUpdate();
+        b.takeTurn();
+        b.swapFighters();
+        b.printRoundUpdate();
+        b.takeTurn();
+        b.swapFighters();
     }
 }
