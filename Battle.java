@@ -14,7 +14,7 @@ public class Battle
     private Fighter attacker;
     private Fighter defender;
     private int numRounds;
-    private Scanner scan = new Scanner(System.in);
+    private Scanner scan;
     /**
      * parameterized constructor that initializes the variables of attacker and defender.
      * they are set to initAttacker and initDefender which are the parameters that give the variables their inital value.
@@ -23,6 +23,7 @@ public class Battle
         attacker = initAttacker;
         defender = initDefender;
         numRounds = 0;
+        scan = new Scanner(System.in);
     }
     /**
      * getters that get the values of the instance variables
@@ -49,7 +50,7 @@ public class Battle
             defender.takeDamage(amount);
         }
         else if(choice.equals("heal")){
-            attacker.getHealAmount();
+            attacker.heal();
         }
         else{
             System.out.println(attacker.getName() + " lost their turn because they cant spell :/");
