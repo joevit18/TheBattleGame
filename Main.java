@@ -16,8 +16,9 @@ public class Main
      */
     public static void main(String[] args) {
         Fighter f1 = new Fighter();
-        Fighter f2 = new Fighter("Joe the great", 100, 30);
+        Fighter f2 = new Fighter("Joe the Great", 100, 30, 15);
         Battle b = new Battle(f1, f2);
+        b.printStartInfo();
         b.printRoundUpdate();
         b.takeTurn();
         b.swapFighters();
@@ -30,5 +31,6 @@ public class Main
         b.printRoundUpdate();
         b.takeTurn();
         b.swapFighters();
+        b.printEndInfo();
     }
 }

@@ -15,24 +15,27 @@ public class Fighter
     private int healthPoints;
     private int attackDamage;
     private Random rng;
+    private int healAmount;
     /** 
      * constructor to create a fighter using the three instance variables
      */
     public Fighter(){
-        name = "Jonah the bear slayer";
+        name = "Jonah the Bear Slayer";
         healthPoints = 100;
         attackDamage = 30;
         rng = new Random();
+        healAmount = 15;
     }
     /**
      * parameterized constructor that initializes each variable to an initial value.
      * initial based off the parameters of initName, initHealthPoint, and initAttackDamage.
      */
-    public Fighter(String initName, int initHealthPoint, int initAttackDamage){
+    public Fighter(String initName, int initHealthPoint, int initAttackDamage, int initHealAmount){
         name = initName;
         healthPoints = initHealthPoint;
         attackDamage = initAttackDamage;
         rng = new Random();
+        healAmount = initHealAmount;
         }
     /**
      * getter to get the value of the name variable and return it.
@@ -55,6 +58,9 @@ public class Fighter
     public int getAttackDamage(){
         return attackDamage;
     }
+    public int getHealAmount(){
+        return healAmount;
+    }
     /**
      * this method shows the damage dealt by the attacker.
      * it uses the variables of name and attackDamage to do this
@@ -74,6 +80,14 @@ public class Fighter
      */
     public void takeDamage(int amount){
         healthPoints = healthPoints - amount;
-        System.out.println(name+ " "+ "was attacked! Now has " +healthPoints+ " "+ "health ");
+        System.out.println(name+ " "+ "was attacked! Now has " +healthPoints+ " "+ "health. ");
+    }
+    public void heal(){
+        int healing = rng.nextInt(healAmount) + 1;
+        healthPoints = healthPoints + healing;
+        System.out.println(name + " healed. Now has " + healthPoints + " health. ");
+    }
+    public String toString(){
+        return name + " has " + healthPoints + " health points, Can deal " + attackDamage + " damage, and can heal " + healAmount;
     }
 }
