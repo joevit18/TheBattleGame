@@ -19,18 +19,11 @@ public class Main
         Fighter f2 = new Fighter("Joe the Great", 100, 30, 15);
         Battle b = new Battle(f1, f2);
         b.printStartInfo();
-        b.printRoundUpdate();
-        b.takeTurn();
-        b.swapFighters();
-        b.printRoundUpdate();
-        b.takeTurn();
-        b.swapFighters();
-        b.printRoundUpdate();
-        b.takeTurn();
-        b.swapFighters();
-        b.printRoundUpdate();
-        b.takeTurn();
-        b.swapFighters();
+        while(b.getBattleOver()==false){
+            System.out.println("Round: " + b.getNumRounds());
+            b.takeTurn();
+            b.swapFighters();
+        }
         b.printEndInfo();
     }
 }

@@ -1,7 +1,7 @@
 import java.util.Random;
 /**
  * The Fighter class is used to give the interactions of the fighters. 
- * its where attack is calculated and damage is found and given to each fighter
+ * its where attack is calculated and damage is found and given to each fighter along with healing
  *
  * @Joey Vitatoe
  * @9/12/25
@@ -9,7 +9,7 @@ import java.util.Random;
 public class Fighter
 {
     /**
-     * initializes the variables of name, healthPoints, and attackDamage.
+     * initializes the variables of name, healthPoints, attackDamage, healAmount, and creates a variable meant for random values named rng.
      */
     private String name;
     private int healthPoints;
@@ -17,7 +17,7 @@ public class Fighter
     private Random rng;
     private int healAmount;
     /** 
-     * constructor to create a fighter using the three instance variables
+     * constructor to create a fighter using the three instance variables along with initializing rng
      */
     public Fighter(){
         name = "Jonah the Bear Slayer";
@@ -28,7 +28,7 @@ public class Fighter
     }
     /**
      * parameterized constructor that initializes each variable to an initial value.
-     * initial based off the parameters of initName, initHealthPoint, and initAttackDamage.
+     * initial based off the parameters of initName, initHealthPoint, initHealAmount, and initAttackDamage.
      */
     public Fighter(String initName, int initHealthPoint, int initAttackDamage, int initHealAmount){
         name = initName;
@@ -58,6 +58,9 @@ public class Fighter
     public int getAttackDamage(){
         return attackDamage;
     }
+    /** 
+     * geter to find the healAmount 
+     */
     public int getHealAmount(){
         return healAmount;
     }
@@ -82,11 +85,17 @@ public class Fighter
         healthPoints = healthPoints - amount;
         System.out.println(name+ " "+ "was attacked! Now has " +healthPoints+ " "+ "health. ");
     }
+    /**
+     * creates a method for healing. this uses the randomized heal amount to add healthpoints to whatever the value of healthpoints was at the beginning of the turn.
+     */
     public void heal(){
         int healing = rng.nextInt(healAmount) + 1;
         healthPoints = healthPoints + healing;
         System.out.println(name + " healed. Now has " + healthPoints + " health. ");
     }
+    /**
+     * creates a method to form a statement on the fighters stats, used for the starting info method
+     */
     public String toString(){
         return name + " has " + healthPoints + " health points, Can deal " + attackDamage + " damage, and can heal " + healAmount;
     }
